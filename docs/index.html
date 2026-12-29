@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11141a">
+  <meta name="description" content="Try a cinema booking demo in Danish or English. Pick a screening, choose seats and manage your tickets.">
+  <title>Biograf · 2.0</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="runtime.js"></script>
+  <script defer src="store.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></symbol>
+    <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M7 14h2m2 0h2m2 0h2M7 17h2m2 0h2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap">
+      <button id="brand" aria-label="Biograf">
+        <svg viewBox="0 0 38 34" width="36" height="33" aria-hidden="true"><g fill="currentColor"><path d="M1 3h8v28H1zM12 3h11a6 6 0 0 1 0 12H12zm0 15h17a6.5 6.5 0 0 1 0 13H12z"/></g></svg>
+        <span>Biograf</span><small>2.0</small>
+      </button>
+      <div class="langs"><button id="da">DA</button><button id="en">EN</button></div>
+      <button id="tickets"><svg class="icon"><use href="#ticket"/></svg><span data-i="mine"></span><b id="count" hidden></b></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div id="error" role="alert" hidden><span data-i="unavailable"></span><button id="retry" data-i="retry"></button></div>
+    <div id="app" hidden>
+      <div class="programme">
+        <h1 data-i="films"></h1>
+        <div id="days" role="group"></div>
+      </div>
+      <section id="films"></section>
+      <div class="layout">
+        <section class="auditorium">
+          <div class="topline"><h2 data-i="seats"></h2><span id="availability"></span></div>
+          <div class="screen">
+            <svg viewBox="0 0 500 50" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b3d4ff" stop-opacity=".17"/><stop offset="1" stop-color="#88a4e7" stop-opacity="0"/></linearGradient></defs>
+              <path d="M5 19 Q250 -11 495 19 L465 50 H35Z" fill="url(#light)"/><path d="M5 19 Q250 -11 495 19" fill="none" stroke="#b7c9e6" stroke-width="2.1" stroke-linecap="round"/>
+            </svg>
+            <span data-i="screen"></span>
+          </div>
+          <div id="seats" role="group"></div>
+          <div class="legend">
+            <span><i></i><span data-i="free"></span></span>
+            <span><i class="selected"></i><span data-i="chosen"></span></span>
+            <span><i class="taken"></i><span data-i="taken"></span></span>
+          </div>
+        </section>
+        <aside>
+          <div class="times">
+            <div class="topline"><h2 data-i="times"></h2><span id="date"></span></div>
+            <div id="times" role="group"></div>
+          </div>
+          <div class="paper">
+            <div class="pass"><div class="stub"><span data-i="order"></span><svg class="icon"><use href="#ticket"/></svg></div>
+              <h2 id="film"></h2>
+              <p id="details"></p>
+              <div id="selection" aria-live="polite"></div>
+            </div>
+            <div class="price">
+              <div class="sum"><span id="quantity"></span><strong id="total"></strong></div>
+              <button id="reserve" class="primary" disabled><span data-i="reserve"></span><svg class="icon"><use href="#arrow"/></svg></button>
+              <p data-i="demo"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <div id="loading" role="status">Biograf …</div>
+    <noscript>Aktivér JavaScript for at bruge Biograf. Please enable JavaScript.</noscript>
+  </main>
+  <footer class="wrap"><span id="mode"></span><a href="https://github.com/anastasiachyzh/cinema-booking" target="_blank" rel="noopener noreferrer"><span data-i="source"></span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10L10 2M2 2H10V10"/></svg></a></footer>
+  <div id="message" role="status" hidden></div>
+  <dialog id="modal" aria-labelledby="modalHeading">
+    <div class="topline"><h2 id="modalHeading"></h2><button id="close"><svg class="icon"><use href="#cross"/></svg></button></div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
