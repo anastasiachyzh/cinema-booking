@@ -20,3 +20,14 @@ jobs:
         run: dotnet build Biograf.csproj -c Release
       - name: Test booking scenarios
         run: bash test.sh
+      - name: Build the ASP.NET Core app
+        run: dotnet build web/Biograf.Web.csproj -c Release
+      - name: Test SQLite reservations and concurrent bookings
+        run: python3 web/test_api.py
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check the browser demo
+        run: |
+          node --check docs/app.js
+          node web/test_demo.cjs
